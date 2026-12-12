@@ -1,0 +1,97 @@
+{
+  "_doc": "Regression projects. 'files' are given to qc_engine.py --auto (roles are detected); paths are relative to 'input_dir'. 'must_find' / 'must_not_find' are ground-truth checks: each is {check, tag, detail} regexes matched against the findings. 'matrix' checks a Tag_Source_Matrix field. 'min_rows' / 'min_tags' guard against extraction loss.",
+  "input_dir": "/mnt/user-data/uploads",
+  "projects": {
+    "DGS_SREOC_Costa_Mesa": {
+      "files": ["7c96d972-DGS_Submittal_Mod_1-10_26034_-_DGS_SREOC_Costa_Mesa_-_MOD_1-10_Rev-Axx_-_05-05-2026.pdf",
+                "Plumbing_-_2026-01-16_IFC.pdf", "DGS_Arch.pdf"],
+      "min_rows": 51, "min_tags": 11,
+      "must_find": [
+        {"check": "Near-miss model", "tag": "KS-1", "detail": "K-5276-3"},
+        {"check": "Model mismatch", "tag": "TA-5", "detail": "EAF-2000"},
+        {"check": "Mounting type conflict", "tag": "KS-1", "detail": "DROP-IN"},
+        {"check": "Mounting type conflict", "tag": "KS-2", "detail": "UNDERMOUNT"},
+        {"check": "Finish mismatch", "tag": "L-2", "detail": "BLACK"},
+        {"check": "Dangling reference", "tag": "PF-11", "detail": "UR-1"},
+        {"check": "Callout not scheduled", "tag": "TA-7", "detail": "AE621"},
+        {"check": "Callout not scheduled", "tag": "VDU-1", "detail": ""},
+        {"check": "Make spelling", "tag": "MW-1", "detail": "FRIGIDAIRE"},
+        {"check": "Open ARF question", "tag": "KS-1", "detail": "ADA REACH"}
+      ],
+      "must_not_find": [
+        {"check": "spelling", "tag": "TA-5", "detail": "EAF"},
+        {"check": "Not defined in any source", "tag": ".*", "detail": ""}
+      ],
+      "matrix": [{"tag": "KS-1", "field": "defined_in_plumbing", "regex": "P501"},
+                 {"tag": "TA-5", "field": "defined_in_arch", "regex": "AE621"}]
+    },
+    "WBD_Santa_Clara": {
+      "files": ["3b2bdaec-26061_-_WBD_Santa_Clara_-_Rev-Axxx_-_Mod_2_3_5-8_11_-_07-14-2026_CM_Comments.pdf",
+                "87c7e5e9-26061_-_WBD_Santa_Clara_-_Rev-Axx_-_Mod_4__9__10__12_-_7-20-26_CM_Comments.pdf",
+                "7a27d1d8-26061_-_WBD_Santa_Clara_-_Mod_11_-_Rev-Bxx_-_8-6-26_CM_Comments.pdf",
+                "_20260326_WBD-Santa_Clara_Permit_Complete_Set.pdf"],
+      "min_rows": 63, "min_tags": 12,
+      "must_find": [
+        {"check": "Not defined in any source", "tag": "S2", "detail": "SK-1"},
+        {"check": "TBD in submittal", "tag": "S2", "detail": ""},
+        {"check": "Finish spelling", "tag": "S1", "detail": "STRAINLESS"},
+        {"check": "Open ARF question", "tag": "S2", "detail": "MODEL NUMBER FOR S2"}
+      ],
+      "must_not_find": [{"check": "mismatch", "tag": "B1|C1|D1|E1", "detail": ""}],
+      "matrix": [{"tag": "B1", "field": "aliases", "regex": "IM-1"}, {"tag": "C1", "field": "aliases", "regex": "CM-1"},
+                 {"tag": "D1", "field": "aliases", "regex": "DW-1"}, {"tag": "E1", "field": "aliases", "regex": "WO-1"},
+                 {"tag": "A1", "field": "status", "regex": "^MATCH$"}],
+      "supersede": "MOD 11"
+    },
+    "555_Market_Center": {
+      "files": ["744145ec-26032_-_555_Market_Center_Rev-Bx_05-22-2026_MOD_1-2_9_11-14_CM_Comments.pdf",
+                "_20260304_-_555_MKT_CTR_-_IFC_SET_CONSOLIDATED.pdf",
+                "91396bdd-20260304_-_555_MKT_CTR_-_IFC_SET_CONSOLIDATED-plumbing_schedule.pdf"],
+      "min_rows": 105, "min_tags": 8,
+      "must_find": [
+        {"check": "Model scheduled under another tag", "tag": "KS-2", "detail": "K-25939"},
+        {"check": "Model scheduled under another tag", "tag": "KS-2", "detail": "K-22972"},
+        {"check": "dual tag", "tag": "LV-1", "detail": "LT191.*matches"},
+        {"check": "dual tag", "tag": "LV-1", "detail": "NEITHER"},
+        {"check": "Cross-page inconsistency", "tag": "LV-1", "detail": "K-2882-0"},
+        {"check": "TBD in submittal", "tag": "C02", "detail": ""},
+        {"check": "TBD in submittal", "tag": "C04", "detail": ""}
+      ],
+      "must_not_find": [],
+      "matrix": [{"tag": "TA-1", "field": "status", "regex": "MATCH"},
+                 {"tag": "KS-2", "field": "linked_items", "regex": "B07|C01"}],
+      "expect_role": {"91396bdd-20260304_-_555_MKT_CTR_-_IFC_SET_CONSOLIDATED-plumbing_schedule.pdf": "DUPLICATE"}
+    },
+    "CPH_Health_Education_Hub": {
+      "files": ["3aec2161-26093_-_CPH_Health_Education_HUB_-_Rev-Ax_-_10-20-2026.pdf",
+                "4f57f0f3-Lav-1_Toto_Sink_LT1535G_Spec_Page.pdf", "bc667a1a-Lav-1_Toto_Sink_LT1535G_Cutout_Template.pdf",
+                "ee55b250-Lav-1_Sloan_Faucet_SF-2350_Spec_Page.pdf"],
+      "min_rows": 16, "min_tags": 3,
+      "must_find": [
+        {"check": "option code", "tag": "LAV-1", "detail": "BDM"},
+        {"check": "ADA lavatory set-back", "tag": "LAV-1", "detail": "8-1/8"},
+        {"check": "Counter thickness", "tag": "LAV-1", "detail": "1/2"},
+        {"check": "TBD in submittal", "tag": "SD", "detail": ""}
+      ],
+      "must_not_find": [{"check": "Not defined in any source", "tag": ".*", "detail": ""},
+                        {"check": "Cut-out vs manufacturer template$", "tag": ".*", "detail": ""}],
+      "matrix": [{"tag": "LAV-1", "field": "status", "regex": "CUT SHEET MISMATCH"}]
+    },
+    "Sutter_660_J_St": {
+      "files": ["d712d381-26071_-_Sutter_660_J_St_-_Rev-Ax_-_Mods_14-28_-_10-7-26_CM_Comments__1_.pdf.txt",
+                "7d92ed83-elkay-lrq3319-installation-sheet.pdf", "5b2e08d0-9049391_8671721_specification_1.pdf",
+                "49f64c7b-LRADQ1918.pdf", "29a1b103-1199847-2.pdf", "24e61860-2.pdf", "f3fce67e-K-20000_spec_US-CA_Kohler_en.pdf"],
+      "min_rows": 70, "min_tags": 7,
+      "must_find": [
+        {"check": "option code", "tag": "SK-2", "detail": "LRQ3319"},
+        {"check": "Cut sheet file names a different model", "tag": "SK-1", "detail": "LRADQ1918"},
+        {"check": "Cut sheet product not in submittal", "tag": "-", "detail": "K-20000"},
+        {"check": "Cut sheet product not in submittal", "tag": "-", "detail": "116.211.AB.4T"},
+        {"check": "Open ARF question", "tag": "SK-2", "detail": "MODEL NUMBER"},
+        {"check": "Open ARF question", "tag": "SK-1", "detail": "ADA"}
+      ],
+      "must_not_find": [{"check": "Cut sheet product not in submittal", "tag": ".*", "detail": "9049391|895-317"}],
+      "matrix": [{"tag": "SK-1", "field": "submittal_schedule_sheets", "regex": "20\\.1"}]
+    }
+  }
+}

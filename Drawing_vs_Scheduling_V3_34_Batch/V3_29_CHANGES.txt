@@ -1,0 +1,1 @@
+V3_29 experimental: section caption checks, detail circle/leader detection and right-side sheet label checks. Plan sections remain review. No direction or room matching for sections/details. Regression replay only; detail geometry and title block layout need broader testing.

@@ -1,0 +1,227 @@
+[
+  {
+    "case": "Midway",
+    "baseline": [
+      2081,
+      356,
+      2
+    ],
+    "updated": [
+      2098,
+      339,
+      2
+    ],
+    "guard": 198,
+    "mode": "saved extraction plus selected native PDF evidence"
+  },
+  {
+    "case": "Stanyan",
+    "baseline": [
+      1087,
+      263,
+      42
+    ],
+    "updated": [
+      1253,
+      100,
+      39
+    ],
+    "guard": 11,
+    "mode": "saved extraction plus selected native PDF evidence"
+  },
+  {
+    "case": "Athena",
+    "baseline": [
+      967,
+      148,
+      33
+    ],
+    "updated": [
+      1004,
+      111,
+      33
+    ],
+    "guard": 0,
+    "mode": "saved extraction plus selected native PDF evidence"
+  },
+  {
+    "case": "Market",
+    "baseline": [
+      945,
+      196,
+      18
+    ],
+    "updated": [
+      1047,
+      95,
+      17
+    ],
+    "guard": 0,
+    "mode": "saved extraction plus selected native PDF evidence"
+  },
+  {
+    "case": "result(20261202-110838).json",
+    "baseline": [
+      319,
+      30,
+      7
+    ],
+    "updated": [
+      319,
+      30,
+      7
+    ],
+    "guard": 0,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-111722).json",
+    "baseline": [
+      3688,
+      294,
+      195
+    ],
+    "updated": [
+      3704,
+      278,
+      195
+    ],
+    "guard": 1,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-112018).json",
+    "baseline": [
+      15,
+      66,
+      16
+    ],
+    "updated": [
+      15,
+      66,
+      16
+    ],
+    "guard": 0,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-112156).json",
+    "baseline": [
+      15,
+      66,
+      16
+    ],
+    "updated": [
+      15,
+      66,
+      16
+    ],
+    "guard": 0,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-112320).json",
+    "baseline": [
+      562,
+      117,
+      1
+    ],
+    "updated": [
+      584,
+      95,
+      1
+    ],
+    "guard": 12,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-123333).json",
+    "baseline": [
+      70,
+      477,
+      0
+    ],
+    "updated": [
+      70,
+      477,
+      0
+    ],
+    "guard": 0,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-124058).json",
+    "baseline": [
+      1682,
+      86,
+      54
+    ],
+    "updated": [
+      1682,
+      86,
+      54
+    ],
+    "guard": 0,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-124503).json",
+    "baseline": [
+      1473,
+      215,
+      0
+    ],
+    "updated": [
+      1475,
+      213,
+      0
+    ],
+    "guard": 83,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-124727).json",
+    "baseline": [
+      319,
+      30,
+      7
+    ],
+    "updated": [
+      319,
+      30,
+      7
+    ],
+    "guard": 0,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-124857).json",
+    "baseline": [
+      335,
+      31,
+      0
+    ],
+    "updated": [
+      335,
+      31,
+      0
+    ],
+    "guard": 0,
+    "mode": "saved extraction only"
+  },
+  {
+    "case": "result(20261202-125106).json",
+    "baseline": [
+      892,
+      50,
+      63
+    ],
+    "updated": [
+      892,
+      50,
+      63
+    ],
+    "guard": 6,
+    "mode": "saved extraction only"
+  }
+]

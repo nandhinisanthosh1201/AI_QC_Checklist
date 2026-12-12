@@ -1,0 +1,19 @@
+DRAWING VS SCHEDULING V3.10 - REGRESSION CANDIDATE
+Based on the supplied V3.9 source archive. Existing extraction engines and parent-context rules retained.
+
+Changes:
+1. generalization.py: shared output path sanitization; conservative finishing-only BY OTHERS recognition; contextual exclusion of unknown building identifiers on locator sheets; physical finding consolidation with audit context preserved; caption-direction orientation normalization and original-display coordinate restoration.
+2. main.py and phase2_drawing_extractor.py: same sanitized output root; directory creation on JSON write; normalize page orientation in memory; scale circular callout size upper bound to page dimensions (retains existing minimum and shape/text checks); context filtering.
+3. phase3_validation.py: use scope evidence helper; scope unscheduled-tag extraction warnings to governing parent schedules and the candidate's local schedule; preserve usage-side uncertainty checks; add physical_findings and physical_summary alongside existing findings and summary.
+4. qc_markup.py: use consolidated physical findings for markup. Group-level findings remain for audit; physical findings contain markup metadata after PDF output.
+5. test_v310.py: independent assertions for path, scope, context filtering, conflict handling and rotation transform. regression_replay_v310.py: replay saved extraction JSON without a PDF rerun.
+
+Run: python main.py "input.pdf" --out-dir Output/V3_10
+Replay: python regression_replay_v310.py "result.json" --out-dir Output/replay
+Use the existing V3.9 dependencies. No new third-party dependency.
+
+Important:
+- Use original unmarked PDFs for final QC; existing flattened markups cannot reliably be removed.
+- The physical summary is a reporting consolidation, not accuracy. Strongest status retained (FAIL > REVIEW_REQUIRED > PASS) across context evaluations; original group-level evaluations remain available.
+- Rotation normalization uses unanimous scale-caption direction evidence. Mixed-orientation and missing-caption cases remain unverified.
+- This is a regression candidate, not a production-certified release. Not all 24 proposed requirements were implemented; detailed relationship recovery, partial-submission coverage reconciliation, schedule-hint reconciliation, generalized tag syntax learning and remaining uncertainty cases need further work. Existing independent-group policy retained; no project-specific codes or sheet numbers are hardcoded. Generic locator identifiers and activity phrases are explicit rules, not learned semantic models.

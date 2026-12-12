@@ -1,0 +1,1 @@
+V3.24: leader default; four styles retained; expanded outline search; label search independent; PDF register appendix for unsafe placements. Coverage counts are bookkeeping, not visual verification. Original sheet count may increase. Synthetic tests only.

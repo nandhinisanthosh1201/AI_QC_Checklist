@@ -1,0 +1,7 @@
+PyMuPDF
+numpy
+opencv-python-headless
+Pillow
+
+openpyxl
+python-docx

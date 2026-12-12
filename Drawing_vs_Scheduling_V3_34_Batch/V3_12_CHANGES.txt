@@ -1,0 +1,20 @@
+V3_12 generalized regression candidate (2026-12-10)
+Baseline: exact V3_11 source; original phase3 decision engine retained as phase3_validation_v311.py.
+
+Implemented:
+- Geometry-based recovery of uniquely adjacent callout ownership, including the full caption band. Exact target identities preserved.
+- One-character typo recovery of an already extracted unknown view type, not fuzzy view numbers.
+- Parent elevation without local schedule: positive-only exact row consensus across at least two directly connected, same-module, exclusively owned local schedule sheets. Conflicting rows remain unresolved.
+- Shared child schedule rows: positive-only applicability when all linked parent definitions agree. Independent parent contexts retained.
+- Weak compact schedule warning reconciliation, with baseline guard against unverified new absence conclusions.
+- Native combined multi-sheet bubbles, explicit external descriptive references, and documented unresolved placeholder tags. No blanket prefix or placeholder exemptions.
+- New absence conclusions are REVIEW_REQUIRED unless the unchanged baseline also confirmed that physical finding in the same parent context, or a complete verified audit supports the new conclusion. Original review reason codes retained for guarded findings.
+- Diagnostic fields: related_schedule_consensus, v312_relationship_changes, supplemental_references, explicit_placeholder_evidence, baseline_comparison, engine_version.
+
+Fresh original PDF: python main.py "input.pdf" --out-dir Output/V3_12
+Replay: python replay_v312.py "result.json" --pdf "matching.pdf" --out-dir Output/replay
+Only use the matching PDF revision and page order for replay; the optional PDF provides supplemental native evidence, not a complete re-extraction. Do not generate new final markup over previously flattened QC overlays.
+Install dependencies: python -m pip install pymupdf numpy opencv-python-headless Pillow
+Run test scripts: python test_v312.py; existing test*.py also retained.
+
+Verification: 10 test scripts and Python compilation passed. Four Crestmark saved-extraction replays with corresponding annotated PDF native evidence and 11 earlier saved-extraction replays completed. See regression_summary.json in regression ZIP. No independent manual ground truth; these classification transitions are not accuracy scores. Full clean-PDF extraction and end-to-end Railway integration not verified in this release. Ambiguous shared component ownership, unmatched actual callout IDs, incomplete source extraction and hardware with no explicit drawing tag remain unresolved unless supported by evidence. No code-specific exemptions, including mounting plates. The portal is not modified in this engine package.

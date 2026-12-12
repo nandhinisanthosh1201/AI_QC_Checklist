@@ -1,0 +1,41 @@
+{
+ "findings": [
+  "HIGH | Cross-page inconsistency | TA-5 | SOAP DISPENSER: SLOAN EAF - 200 POLISHED CHROME (3.1, 4.4, 6.1, 6.2, 6.3, 6.4, 6.5) | SLOAN BE - 200 POLISHED CHROME (4.5)",
+  "HIGH | Model mismatch | TA-5 | SOAP DISPENSER: submittal 'BE - 200' vs ARCH AE621 'SLOAN EAF-2000 (OR SIMILAR)'",
+  "HIGH | Model mismatch | TA-5 | SOAP DISPENSER: submittal 'EAF - 200' vs ARCH AE621 'SLOAN EAF-2000 (OR SIMILAR)'",
+  "HIGH | Mounting type conflict | KS-1 | Submittal note assumes DROP-IN sink; PLUMBING P501 specifies UNDERMOUNT.",
+  "HIGH | Mounting type conflict | KS-2 | Submittal note assumes DROP-IN sink; PLUMBING P501 specifies UNDERMOUNT.",
+  "HIGH | Near-miss model on drawing label | KS-1 | Label 'K-5276-3' is not a scheduled model; closest is KS-1 'K-5267-4' (P501). Likely typo.",
+  "HIGH | Open ARF question (architect response required) | HS-1, KS-2 | SECTION (S7): SINK CONFLICT WITH BACKSPLASH. PLEASE CONFIRM. [applies to HS-1, KS-2: ELKAY D11515; KOHLER K-3996-4]",
+  "HIGH | Open ARF question (architect response required) | KS-1 | SECTION (S6): FAUCET IS OUT OF ADA REACH COMPLIANCE PLEASE ADVISE. [applies to KS-1: CHICAGO FAUCETS 895-317-GN8AE35ABCP]",
+  "HIGH | Open ARF question (architect response required) | KS-1 | SECTION (S6): SINK CONFIGURATION APPEARS TO CONFLICT WITH ADA CLEARANCE. [applies to KS-1: KOHLER K-5267-4]",
+  "HIGH | Open ARF question (architect response required) | KS-1 | SECTION (S6): SINK CONFLICT WITH BACKSPLASH. PLEASE CONFIRM. [applies to KS-1: KOHLER K-5267-4]",
+  "HIGH | Open ARF question (architect response required) | KS-1, KS-2 | MOD 6 (6.4), (6.10): THERE COULD BE A POTENTIAL CONFLICT BETWEEN SINK AND BACKSPLASH. PLEASE ADVISE. [applies to KS-1, KS-2: KOHLER K-3996-4; KOHLER K-5267-4]",
+  "LOW | Make spelling | MW-1 | MICROWAVE: submittal 'FRIDGIDAIRE' vs ARCH AE620 'FRIGIDAIRE'",
+  "MEDIUM | Arch vs Plumbing coordination | HS-1 | ARCH AE620 PF-8 (WELLNESS SINK BASIN) -> HS-1 on PLUMBING P501: mounting UNDERMOUNT vs DROP-IN; size ~[6.0, 18.0, 24.0] vs [5.19, 15.0, 15.0]",
+  "MEDIUM | Arch vs Plumbing coordination | KS-1 | ARCH AE620 PF-7.1 (KITCHEN SINK BASIN (ACCESSIBLE)) -> KS-1 on PLUMBING P501: PF-7.1 is ACCESSIBLE but KS-1 is 'KITCHEN SINK'",
+  "MEDIUM | Arch vs Plumbing coordination | KS-2 | ARCH AE620 PF-7.2 (KITCHEN SINK BASIN (DEEP SINK)) -> KS-2 on PLUMBING P501: size ~[10.0, 22.0, 33.0] vs [6.31, 22.0, 33.0]",
+  "MEDIUM | Arch vs Plumbing coordination | MB-1 | ARCH AE620 PF-13 (UTILITY SINK (JANITOR)) -> MB-1 on PLUMBING P501: size ~[12.0, 24.0, 24.0] vs [13.0, 28.0, 28.0]",
+  "MEDIUM | Callout not scheduled | TA-7 | TA-7 is called out on MOD 4 drawings but has no row in that MOD's plumbing/equipment schedule. Defined in: ARCH AE621",
+  "MEDIUM | Callout not scheduled | TA-7 | TA-7 is called out on MOD 6 drawings but has no row in that MOD's plumbing/equipment schedule. Defined in: ARCH AE621",
+  "MEDIUM | Callout not scheduled | VDU-1 | VDU-1 is called out on MOD 2 drawings but has no row in that MOD's plumbing/equipment schedule. Defined in: ARCH AE621",
+  "MEDIUM | Dangling reference | PF-11 | ARCH AE620 PF-11 refers to UR-1, which no source defines.",
+  "MEDIUM | Finish mismatch | HS-1 | FAUCET: submittal 'POLISHED CHROME' vs ARCH AE620 (PF-4 refers to HS-1) 'SATIN / BRUSHED' [WELLNESS FAUCET]",
+  "MEDIUM | Finish mismatch | HS-1 | SINK: submittal 'POLISHED CHROME' vs ARCH AE620 (PF-8 refers to HS-1) 'STAINLESS STEEL' [WELLNESS SINK BASIN]",
+  "MEDIUM | Finish mismatch | HS-1 | SINK: submittal 'POLISHED CHROME' vs PLUMBING P501 'STAINLESS STEEL' [FIXTURE]",
+  "MEDIUM | Finish mismatch | KS-1 | FAUCET: submittal 'POLISHED CHROME' vs ARCH AE620 (PF-3 refers to KS-1) 'SATIN / BRUSHED' [KITCHEN FAUCET]",
+  "MEDIUM | Finish mismatch | L-2 | FAUCET: submittal 'POLISHED CHROME' vs ARCH AE620 (PF-5 refers to L-2) 'SATIN / BRUSHED' [LAVATORY FAUCET]",
+  "MEDIUM | Finish mismatch | L-2 | FAUCET: submittal 'POLISHED CHROME' vs PLUMBING P501 'BLACK' [FAUCET | model suffix CP = polished chrome]",
+  "MEDIUM | Finish mismatch | TA-5 | SOAP DISPENSER: submittal 'POLISHED CHROME' vs ARCH AE621 'BRUSHED STAINLESS'",
+  "MEDIUM | Open ARF question (architect response required) | HS-1, REF-2 | MOD 4 (4.5): COUNTERTOP LOWERED FOR DROP-IN SINK TO NOT CREATE AN ADA BUST. IN DOING THIS, THE UNDERCOUNTER REFRIGERATOR WILL INTERFERE WITH [applies to HS-1, REF-2: ELKAY D11515; SUMMIT APPLIANCE FF6BK2SS]",
+  "MEDIUM | Open ARF question (architect response required) | KS-1, KS-2 | MOD 6 (6.4), (6.10): DUE TO PRESENCE OF DROP-IN SINK (MODEL) WE HAVE REDUCED THE COUNTER HEIGHT TO 33-5/8\" IN ORDER TO ACHIEVE THE POTENTIAL ADA COMPLIANCE & ALLOWING ENOUGH SPACE FOR APPLIANCE. PLEASE CONFIRM. [applies ",
+  "MEDIUM | Open ARF question (architect response required) | MW-1 | MOD 6 (6.4), (6.10): MW-1 CALLS FOR A BUILT IN MICROWAVE WHICH [applies to MW-1: FRIDGIDAIRE PMBS3080BF]"
+ ],
+ "rows": 51,
+ "tags": 11,
+ "severity": {
+  "HIGH": 11,
+  "MEDIUM": 18,
+  "LOW": 1
+ }
+}

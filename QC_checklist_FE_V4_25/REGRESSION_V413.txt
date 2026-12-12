@@ -1,0 +1,47 @@
+test51_shared_base (test_v44.Tests.test51_shared_base) ... ok
+test52_adjacent_upper (test_v44.Tests.test52_adjacent_upper) ... ok
+test53_stack (test_v44.Tests.test53_stack) ... ok
+test_partial_exposure (test_v44.Tests.test_partial_exposure) ... ok
+test_separate_stack (test_v44.Tests.test_separate_stack) ... ok
+test_open (test_v46.WallTests.test_open) ... ok
+test_single_line (test_v46.WallTests.test_single_line) ... ok
+test_wall (test_v46.WallTests.test_wall) ... ok
+test_dimensions (test_v47.General.test_dimensions) ... ok
+test_door (test_v47.General.test_door) ... ok
+test_mixed (test_v47.General.test_mixed) ... ok
+test_open (test_v47.General.test_open) ... ok
+test_partial (test_v47.General.test_partial) ... ok
+test_simple (test_v47.General.test_simple) ... ok
+test_union (test_v47.General.test_union) ... ok
+test_cabinet_door (test_v48.DoorTests.test_cabinet_door) ... ok
+test_explicit (test_v48.DoorTests.test_explicit) ... ok
+test_gate (test_v48.DoorTests.test_gate) ... ok
+test_hardware (test_v48.DoorTests.test_hardware) ... ok
+test_id (test_v48.DoorTests.test_id) ... ok
+test_raised_base (test_v48.DoorTests.test_raised_base) ... ok
+test_tall_shelves (test_v48.DoorTests.test_tall_shelves) ... ok
+test_upper_simple (test_v48.DoorTests.test_upper_simple) ... ok
+test_no_open_below (test_v49.V49.test_no_open_below) ... ok
+test_no_pull (test_v49.V49.test_no_pull) ... ok
+test_partial (test_v49.V49.test_partial) ... ok
+test_partial_unknown (test_v49.V49.test_partial_unknown) ... ok
+test_stacked (test_v49.V49.test_stacked) ... ok
+test_vanity (test_v49.V49.test_vanity) ... ok
+test_local_raised_cabinet (test_v410.LocalDoorTests.test_local_raised_cabinet) ... ok
+test_local_shelf_cabinet (test_v410.LocalDoorTests.test_local_shelf_cabinet) ... ok
+test_own_bottom_not_floor (test_v410.LocalDoorTests.test_own_bottom_not_floor) ... ok
+test_wrong_sheet_floor (test_v410.LocalDoorTests.test_wrong_sheet_floor) ... ok
+test_cabinet_protection (test_v411.GateClassificationTests.test_cabinet_protection) ... ok
+test_explicit_door (test_v411.GateClassificationTests.test_explicit_door) ... ok
+test_gate_context (test_v411.GateClassificationTests.test_gate_context) ... ok
+test_no_context (test_v411.GateClassificationTests.test_no_context) ... ok
+test_different_tag (test_v413.HardwareDoorTests.test_different_tag) ... ok
+test_disconnected_leader (test_v413.HardwareDoorTests.test_disconnected_leader) ... ok
+test_normal_hinge (test_v413.HardwareDoorTests.test_normal_hinge) ... ok
+test_schedule_not_callout (test_v413.HardwareDoorTests.test_schedule_not_callout) ... ok
+test_shelf_protection (test_v413.HardwareDoorTests.test_shelf_protection) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.006s
+
+OK

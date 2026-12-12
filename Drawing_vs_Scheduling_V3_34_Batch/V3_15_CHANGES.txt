@@ -1,0 +1,11 @@
+V3_15 - console-only bubble reference reporting
+Baseline: V3_14. No extraction or schedule validation rules changed.
+Main and replay print reference discrepancies only, with page, source sheet/view,
+printed reference, target sheet/view, reason and status. Matched references and
+section-direction-only reviews are counted but not listed. Source-type uncertainty
+is counted separately. Potential errors are not promoted to confirmed failures.
+No bubble_validation.json or bubble_annotated.pdf is created. Existing files from
+older runs are not deleted; use a fresh output directory.
+Normal result.json, qc_validation.json and qc_annotated.pdf remain unchanged.
+Replay: python replay_bubbles.py result.json [--audit audit.json]
+Direction, geometric correspondence and exhaustive detection remain unverified.

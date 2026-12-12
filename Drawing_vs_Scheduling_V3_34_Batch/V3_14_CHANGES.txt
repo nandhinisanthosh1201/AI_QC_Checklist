@@ -1,0 +1,5 @@
+V3_14 testing preview: independent bubble QC on V3_13 baseline.
+Run: python main.py input.pdf --out-dir Output/V3_14
+Existing scheduling JSON/PDF unchanged; new bubble_validation.json and bubble_annotated.pdf.
+Replay: python replay_bubbles.py result.json --out-dir Output/bubbles
+Only graphical references with V3_13 evidence are considered. Exact sheet/view matching is independent of grouping. Missing targets are REVIEW unless verified extraction and completeness evidence is supplied via --audit. Section references with valid targets remain REVIEW until direction is verified. Other marker types may require review because marker semantics are not independently classified. Entirely missing, blank or raster-only bubbles are not exhaustively detected; coverage is NOT_VERIFIED. Correct geometric correspondence and arrow direction are not implemented. Do not use as a production-complete bubble checker. Existing portal integration not updated. 12 test scripts passed; saved extraction replay on Midway, Stanyan, Market completed; fresh PDF extraction not tested for this release.

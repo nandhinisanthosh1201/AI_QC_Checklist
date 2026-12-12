@@ -1,0 +1,77 @@
+{
+  "baseline": "V3_12",
+  "version": "V3_13",
+  "test_method": "Saved extraction JSON replay with native graphical reference checks from matching annotated PDFs; not fresh extraction of original PDFs.",
+  "automated_test_scripts_passed": 11,
+  "projects": {
+    "Midway": {
+      "v312_physical": {
+        "PASS": 2098,
+        "REVIEW_REQUIRED": 339,
+        "FAIL": 2
+      },
+      "v313_physical": {
+        "PASS": 2106,
+        "REVIEW_REQUIRED": 331,
+        "FAIL": 2
+      },
+      "unresolved_references": 3,
+      "source_recoveries": 18,
+      "sheet_parent_recoveries": 11,
+      "optional_schedule_pages": 30,
+      "ignored_compact_warnings": 27,
+      "excluded_reference_types": {},
+      "guarded_physical_reviews": 258
+    },
+    "Market": {
+      "v312_physical": {
+        "PASS": 1047,
+        "REVIEW_REQUIRED": 95,
+        "FAIL": 17
+      },
+      "v313_physical": {
+        "PASS": 1052,
+        "REVIEW_REQUIRED": 90,
+        "FAIL": 17
+      },
+      "unresolved_references": 1,
+      "source_recoveries": 6,
+      "sheet_parent_recoveries": 1,
+      "optional_schedule_pages": 0,
+      "ignored_compact_warnings": 0,
+      "excluded_reference_types": {
+        "NON_GRAPHICAL_REFERENCE": 11,
+        "CONTINUATION_NOTE": 12
+      },
+      "guarded_physical_reviews": 48
+    },
+    "Stanyan": {
+      "v312_physical": {
+        "PASS": 1253,
+        "REVIEW_REQUIRED": 100,
+        "FAIL": 39
+      },
+      "v313_physical": {
+        "PASS": 1252,
+        "REVIEW_REQUIRED": 101,
+        "FAIL": 39
+      },
+      "unresolved_references": 6,
+      "source_recoveries": 5,
+      "sheet_parent_recoveries": 0,
+      "optional_schedule_pages": 0,
+      "ignored_compact_warnings": 0,
+      "excluded_reference_types": {
+        "NON_GRAPHICAL_REFERENCE": 1
+      },
+      "guarded_physical_reviews": 14
+    }
+  },
+  "limitations": [
+    "Midway supplied validation was V3_11; the V3_12 comparison was recomputed from the saved extraction.",
+    "Stanyan page 84 WV-A moves from PASS to REVIEW_REQUIRED after excluding a text-only reference D/MW8.5. Six genuine unresolved targets remain unchanged.",
+    "No blanket hardware exemptions or unaudited new absence failures.",
+    "No production portal integration or Railway deployment tested.",
+    "Source ownership uses extracted view-caption geometry, not full drawing segmentation."
+  ]
+}

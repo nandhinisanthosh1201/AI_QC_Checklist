@@ -1,0 +1,1 @@
+{"pdf_sha256":"REPLACE_WITH_ACTUAL_PDF_SHA256","section_evidence":{"REPLACE_WITH_SECTION_CASE_ID":{"component":{"status":"PASS","evidence":"Engineer verified intersected component against target section"},"direction":{"status":"PASS","evidence":"Engineer verified viewing direction against target geometry"}}}}

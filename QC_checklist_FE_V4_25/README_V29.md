@@ -1,0 +1,4 @@
+# V2.9 - physical component gate
+C52: Remove the V2.8 continuation-adjacent open-below synthetic panel generator. An OPEN TO WALL region and a solid line do not establish a physical panel. Existing evidence-based equipment housing rules remain unchanged. This is a conservative removal, not a general panel detector.
+Test 8 removed: 6 FAIL, 7 PASS, 5 REVIEW; the unsupported leftmost flag is removed. Original: 13 PASS, 5 REVIEW, zero FAIL, six tags assigned and one unassigned. The disputed original annotation requires physical surface confirmation.
+Test 9: 8 cabinet candidates, 16 REVIEW, zero FAIL/PASS; no native FE tags. First partial cabinet and the continuation/right panel conditions are not resolved. Repeated internal joints have fragmented edge coverage. No independent expected FE count supplied. Manual crops at 200 DPI; native vector path. Prior 32 tests passed; no full earlier PDF regression rerun. Master report/tracker unchanged.

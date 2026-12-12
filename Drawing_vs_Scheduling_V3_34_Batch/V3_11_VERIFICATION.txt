@@ -1,0 +1,27 @@
+Drawing vs Scheduling V3.11 - regression candidate
+
+Baseline: V3.10 source ZIP. No project-specific tag exceptions added in V3.11.
+Changes: legacy schedule quarantine, activity-scope wording normalization,
+expanded view title recognition, native closed-vector enclosure reconstruction,
+independent drawing shape learning for categories without schedule templates,
+common schedule coverage reporting, and geometry replay utility.
+
+Verification: 9 assertion scripts (8 existing and 1 new) passed; compilation passed.
+11 saved extraction inputs replayed on both versions and physical statuses compared.
+Two original clean PDFs completed: BNA (154 PASS, 393 REVIEW, 0 FAIL), 967 Mission
+(500 PASS, 11 REVIEW, 14 FAIL). BNA geometry replay matches fresh execution at all
+547 physical finding locations. Previously annotated PDF reruns are diagnostic only;
+see separate regression output archive for exact completed executions.
+
+Limitations: 372 BNA candidates still have unverified shapes, 14 SUB-1 occurrences
+remain REVIEW, and four Sutter 660 saved-input FAILs transition to REVIEW after
+legacy row quarantine. Schedule completeness, conditional scope and shared-view
+ownership remain unresolved. Shape recovery in the fresh extraction path is
+currently invoked when the schedule shape library is empty; mixed-category
+missing-template recovery has not been fully generalized. No complete manually
+labeled ground truth or clean PDFs for all projects are available. This release
+is a testing candidate, not a production-certified accuracy result.
+
+Run: python main.py "input.pdf" --out-dir Output/V3_11
+Run all existing test_*.py scripts and test_v311.py independently.
+Run geometry replay: python replay_geometry_v311.py "result.json" "original.pdf" --out-dir Output/replay

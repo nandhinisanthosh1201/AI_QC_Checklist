@@ -1,0 +1,1 @@
+V3_25: mandatory transparent outline for valid findings; strict label routing retained. Outline fallback can intersect existing linework. 967 Mission replay: 20 outlines, 1 full label, 19 register fallbacks. Not production-ready.

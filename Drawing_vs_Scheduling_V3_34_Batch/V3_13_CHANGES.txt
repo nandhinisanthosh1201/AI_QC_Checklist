@@ -1,0 +1,19 @@
+DRAWING VS SCHEDULING V3_13 - release notes
+Baseline: V3_12, preserved as phase3_validation_v312.py; V3_11 guard remains within the baseline.
+
+Changes approved by user:
+1. S/D-numbered section/detail drawing sheets without material or hardware rows do not require local schedules. Generic compact schedule warnings and empty local hints do not block validation on these sheets. Actual extracted schedules and specific errors are preserved. Tags still require applicable parent elevation schedules. No hardcoded project or page numbers.
+2. Only native graphical callout references are used for grouping. Textual continuation notes and other unboxed textual references are retained in diagnostic records but excluded from validation. Exact missing target IDs are not guessed or corrected. Native text with no detected graphic does not establish a relationship.
+3. Every drawing sheet has its own primary group (sheet_groups). For exact targets with missing source ownership, use nearest compatible view caption, prioritizing a nearby caption band; locator plans are excluded. If an orphan plan shares a sheet whose established parent roots all use the same physical schedule sheet, apply that secondary parent scope. Do not merge distinct parent schedule sheets or unrelated standard S/D details. Existing cross-sheet module group metadata is retained.
+4. Preserve the V3_12 negative decision safeguard: a newly inferred absence remains REVIEW_REQUIRED until a real audit confirms completeness, scope and relationships. Removing a spurious warning does not prove the absence of a tag.
+
+Run: python -m pip install -r requirements.txt
+     python main.py "original_submittal.pdf" --out-dir Output/V3_13
+Replay with matching PDF: python replay_v313.py "result.json" --pdf "matching.pdf" --out-dir Output/replay
+The replay creates result.json and qc_validation.json. Use main.py with original PDF to generate fresh annotated output.
+
+Verification: 11 test scripts passed, including test_v313.py. Three saved extraction replays completed using matching annotated PDFs for native reference evidence. See V3_13_regression_summary.json. No full new original-PDF runs or Railway deployment have been verified.
+
+Important outcomes: Midway 30 optional schedule sheets (27 generic warnings); 258 physical findings remain guarded new absence reviews. Market 17 unresolved references reduce to one (D2/8.19); 6 source recoveries, 10 previously unresolved continuation references excluded. Additional text notes excluded under bubble-only rule. Stanyan retains six genuine unresolved target references and one previous PASS becomes REVIEW_REQUIRED (WV-A, sheet MW8.5, text-only D/MW8.5 link removed). This is an explicit conservative consequence of the new policy.
+
+Limitations: caption distance is not full drawing viewport segmentation; raster/fragmented callout graphics may be missed. Strict bubble-only grouping can omit legitimate written references. All exclusions and relationship changes are auditable. Classification counts are not accuracy measurements. No project-specific exception for Stanyan was added.

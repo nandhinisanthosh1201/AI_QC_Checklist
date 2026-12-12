@@ -1,0 +1,10 @@
+Drawing vs Scheduling V3.16 - strict callout reference validation
+
+1. PLAN and PLAN_SECTION graphical callout bubbles now use PASS/FAIL only. REVIEW_REQUIRED is not emitted for this check.
+2. PASS requires the printed target sheet/drawing to exist, resolve uniquely to an ELEVATION, and match the source room/title group.
+3. FAIL conditions: incomplete reference, missing referenced sheet, missing referenced drawing, ambiguous target, wrong target type, room-number mismatch, title-group mismatch, or group not established.
+4. Room number is strongest group evidence. Drawing-kind/direction words are removed before common-title comparison.
+5. Grouping never changes or repairs the printed bubble reference.
+6. Output remains terminal-only for callout QC. No bubble JSON/PDF/output folder is generated. Existing result.json, qc_validation.json and qc_annotated.pdf are unchanged.
+7. Section direction remains outside this strict callout rule and is not printed in the strict callout terminal report.
+8. Limitation: only detected graphical plan/plan-section callouts are checked. Entirely missing/blank/raster-only markers are not exhaustively detected.

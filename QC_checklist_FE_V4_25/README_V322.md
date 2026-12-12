@@ -1,0 +1,9 @@
+# FE V3.2.2 experimental toe kick correction
+
+The cabinet FE engine and revision cloud renderer are unchanged. The toe kick module now processes closed vector strips first, associates cabinets overlapping a strip, and checks only the outer ends. Known continuation, concealed ends and internal cabinet joints are skipped. A nearby full-height classified wall can resolve a WALL_CANDIDATE within two inches; this is a provisional heuristic, not proof of wall depth. Unknown outer ends cannot produce a green cloud when another end is exposed; if neither end is confirmed exposed, no toe kick cloud is drawn.
+
+Dark boundary threshold 0.35 grayscale (0 black, 1 white). Grey-only candidates (up to 0.65) matching a cabinet are reported as unconfirmed in JSON, without cloud, rather than asserting a physical millwork strip. This conservative decision can miss valid grey CAD geometry. No OCR fallback was added. Base finish/rubber base by others notes must overlap the strip; finish-only responsibility exempts FE finish check, not the physical setback. An explicit toe kick by others note exempts the component. Notes outside the strip do not transfer scope. This interpretation of finish scope needs engineering confirmation.
+
+0.5 inch setback, provisional tolerance +/-1/16 inch, measurement uncertainty 0.03 inch. Native vectors and dimension-derived scale required for gap PASS. Existing cabinet-side FE assignment reused.
+
+Run `python run_qc.py input.pdf --out output`. Outputs include raster annotated PDF, PNGs and JSON. Run `python -m unittest test_toe_kick_v322 test_v21 test_v22 test_v23 test_v24 test_v25 test_v26 test_vector_v2` (42 tests passed). Original Test 2/4/6 sources rerun (4 PDFs including FE-removed Test 6); Test 13/15 only annotated raster PDFs available, so corresponding wall cases tested synthetically. Existing cabinet checks may still produce REVIEW independent of toe kick. Full regression not run.

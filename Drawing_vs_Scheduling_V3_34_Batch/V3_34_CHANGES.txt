@@ -1,0 +1,8 @@
+V3_34 performance diagnostic release
+- Reuse schedule page_data and native_lines within existing bounded read-only page cache. Remove redundant page_data call.
+- Page index, shape learning and drawing extraction timing per page; cumulative inclusive function timings for ruled tables, cell text, recovery, sheet and module identity. Nested timings are not additive.
+- Live terminal progress and 15-second heartbeat, existing terminal_log.txt retained. Existing timeout retained (default 1800 seconds, --timeout 0 disables).
+- performance.json includes engine_version and page_timings. Cache configuration included in resume signature.
+- QC_DERIVED_CACHE=0 disables new derived cache; QC_CACHE_PAGES=0 disables all page caching. Default remains two pages. Read-only structures must not be mutated by callers.
+- Validation rules and annotation placement unchanged. No parallel processing or persistent caching in this release.
+- 11 targeted unit tests passed. Full project performance comparison not yet measured. Use fresh output folder and --force. Compare identical annotation options; --no-markup isolates non-markup work.

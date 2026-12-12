@@ -1,0 +1,18 @@
+{
+ "findings": [
+  "HIGH | ADA lavatory set-back vs cut sheet | LAV-1 | 4f57f0f3-Lav-1_Toto_Sink_LT1535G_Spec_Page.pdf: meets ADA only when the lavatory is 8-1/8\" min. from the counter front edge; submittal section shows the cut-out 4\" from the front edge. Confirm ADA compliance with the arc",
+  "HIGH | Cut sheet: model option code mismatch | LAV-1 | SENSOR FAUCET: submittal \"SF-2350-BAT-CP-0.35GPM-MLM-FCT\" vs cut sheet model \"SF-2350-BAT-BDM-CP-0.35GPM-MLM-FCT\" (ee55b250-Lav-1_Sloan_Faucet_SF-2350_Spec_Page.pdf) - option code difference +BDM. The sheet is for a diff",
+  "LOW | Cut sheet: series name not on sheet | LAV-1 | UNDERMOUNT SINK: model text \"ATHERTON LT1535G\" includes ATHERTON, which is not on the cut sheet (4f57f0f3-Lav-1_Toto_Sink_LT1535G_Spec_Page.pdf). Confirm the series name.",
+  "MEDIUM | Counter thickness vs sink mounting hardware | LAV-1 | bc667a1a-Lav-1_Toto_Sink_LT1535G_Cutout_Template.pdf requires a minimum counter thickness of 1\" for the supplied mounting hardware; submittal countertop material is 1/2\" thick on these sheets. Confirm total build-up (sub",
+  "MEDIUM | Open ARF question (architect response required) | - | GLOBAL: OUTLINE OF SINK IS FOR GRAPHIC PURPOSES ONLY. ADA COMPLIANCE OF SINK TO BE CONFIRMED & COORDINATED BY OTHERS.",
+  "MEDIUM | TBD in submittal | MR-1 | 18\" X 36\" STAINLESS STEEL CHANNEL FRAMED (CFCI) (MR-1): finish = TBD. No design documents were provided for this project.",
+  "MEDIUM | TBD in submittal | SD | SURFACE-MOUNTED (CFCI) (SD): finish = TBD. No design documents were provided for this project."
+ ],
+ "rows": 16,
+ "tags": 3,
+ "severity": {
+  "HIGH": 2,
+  "MEDIUM": 4,
+  "LOW": 1
+ }
+}

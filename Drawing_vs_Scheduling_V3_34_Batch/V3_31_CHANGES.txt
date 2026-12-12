@@ -1,0 +1,3 @@
+V3_31: recognizes prefixed room IDs and adds failure verification evidence.
+No automatic reclassification based on destination title. Existing section/detail rules retained.
+Geometry mismatch and missing-reference cases remain pending visual confirmation.

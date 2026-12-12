@@ -1,0 +1,27 @@
+{
+ "findings": [
+  "HIGH | Arch vs Plumbing disagree (dual tag) | LV-1 | FAUCET 'KOHLER K36787-4-CP' tagged LV-1/P5: LV-1 on PLUMBING P0.02 = K-2882-0, K13460-CP; P5 on ARCH A4.00 = K-97352-4K-CP. Submittal matches NEITHER design document, and they also differ from each other.",
+  "HIGH | Arch vs Plumbing disagree (dual tag) | LV-1 | SINK 'TOTO LT191' tagged LV-1/P3: LV-1 on PLUMBING P0.02 = K-2882-0, K13460-CP; P3 on ARCH A4.00 = LT191 (matches). Design documents conflict - confirm which governs.",
+  "HIGH | Cross-page inconsistency | LV-1 | SINK: KOHLER K-2882-0 TBD (1.1, 1.2, 1.3, 1.4) | TOTO LT191 TBD (11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7)",
+  "HIGH | Make mismatch | LV-1 | SINK: submittal 'TOTO' vs PLUMBING P0.02 '(in REMARKS)'",
+  "HIGH | Model mismatch | LV-1 | FAUCET: submittal 'K-36787-4-CP / K36787-4-CP' vs PLUMBING P0.02 'KOHLER K13460-CP COUNTER-MOUNTED, BATTERY-POWERED 0.5 GPM SENSOR-OPERATED FAUCET KOHLER VERTICYL K-2882-0 UNDERMOUNT LAV' [model not found in master REMAR",
+  "HIGH | Model mismatch | LV-1 | SINK: submittal 'LT191' vs PLUMBING P0.02 'KOHLER K13460-CP COUNTER-MOUNTED, BATTERY-POWERED 0.5 GPM SENSOR-OPERATED FAUCET KOHLER VERTICYL K-2882-0 UNDERMOUNT LAV' [model not found in master REMARKS]",
+  "HIGH | Model mismatch | P5 | FAUCET: submittal 'K-36787-4-CP / K36787-4-CP' vs ARCH A4.00 'K-97352-4K-CP'",
+  "HIGH | Model scheduled under another tag | KS-2 | FAUCET 'KOHLER K-22972' is tagged KS-2 in the submittal, but this model is scheduled as P2 (ARCH A4.00), SK-1 (PLUMBING P0.02).",
+  "HIGH | Model scheduled under another tag | KS-2 | SINK 'KOHLER K-25939-NA' is tagged KS-2 in the submittal, but this model is scheduled as P1 (ARCH A4.00), SK-1 (PLUMBING P0.02).",
+  "HIGH | TBD in submittal | C02 | ICE DISPENSER, UNDERCOUNTER (C02): finish, make, model = TBD. Design documents give no make/model.",
+  "HIGH | TBD in submittal | C03 | ESPRESSO MACHINE (C03): finish, make, model = TBD. Design documents give no make/model.",
+  "HIGH | TBD in submittal | C04 | REFRIGERATOR, UNDERCOUNTER (C04): finish, make, model = TBD. Design documents give no make/model.",
+  "MEDIUM | Open ARF question (architect response required) | - | MOD 14 (14.2): OUTLINE OF SINK IS FOR GRAPHIC PURPOSE ONLY. ADA COMPLIANCE OF SINK TO BE CONFIRMED & COORDINATED BY OTHERS.",
+  "MEDIUM | TBD in submittal | KS-2 | FAUCET (KS-2): finish = TBD. Design documents give no make/model.",
+  "MEDIUM | TBD in submittal | LV-1 | SINK (LV-1): finish = TBD. Design documents specify: K-2882-0 (PLUMBING P0.02); K13460-CP (PLUMBING P0.02).",
+  "MEDIUM | TBD in submittal | LV-1 | SINK (LV-1/P3): finish = TBD. Design documents specify: K-2882-0 (PLUMBING P0.02); K13460-CP (PLUMBING P0.02); LT191 (ARCH A4.00)."
+ ],
+ "rows": 105,
+ "tags": 8,
+ "severity": {
+  "HIGH": 12,
+  "MEDIUM": 4,
+  "LOW": 0
+ }
+}

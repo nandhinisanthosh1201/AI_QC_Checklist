@@ -1,0 +1,2 @@
+# V4.12: separate new marks from flattened input annotations
+V4.11 classification is unchanged. Each run now exports a separate new-marks-only PNG and PDF, on a blank background using the same annotation renderer and coordinates. The ordinary composite still preserves original input pixels, including old QC labels. This does not reconstruct obscured CAD lines or remove annotations from an image-only PDF. Use a clean original PDF for a clean composite. No OCR is required when --no-ocr is specified.

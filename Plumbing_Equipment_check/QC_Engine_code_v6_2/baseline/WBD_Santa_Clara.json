@@ -1,0 +1,17 @@
+{
+ "findings": [
+  "HIGH | Not defined in any source | S2 | SINK (TBD TBD) is not in any plumbing/arch schedule. Possible equivalents: SK-1 (PLUMBING 8P1.1: SINK); SK-2 (PLUMBING 8P1.1: SINK)",
+  "HIGH | Open ARF question (architect response required) | S1, S2 | MOD 6 (6.1),(6.2): PLEASE PROVIDE THE MODEL NUMBER FOR S2 SINK TO PROVIDE CUTOUT INFORMATION & TO LOCATE THE FAUCET. [applies to S1, S2: KOHLER LIR - K-R33449-VS; TBD TBD]",
+  "HIGH | TBD in submittal | S2 | SINK (S2): finish, make, model = TBD. No design document defines it.",
+  "LOW | Cross-page inconsistency (spelling) | S1 | FAUCET: KOHLER LIR - K-R33449-VS VIBRANT STRAINLESS (2.10, 2.11, 2.6, 2.7, 2.8, 2.9) | KOHLER LIR - K-R33449-VS VIBRANT STAINLESS (6.1, 6.2)",
+  "LOW | Finish spelling | S1 | FAUCET: submittal 'VIBRANT STRAINLESS' vs ARCH AN-5.0 'VIBRANT STAINLESS' [typo]",
+  "MEDIUM | Open ARF question (architect response required) | A1, A2 | MOD 2 (2.1),(2.3),(2.6): WE HAVE PROVIDED THE UPPER CABINET ABOVE REFRIGERATOR BY ALIGNING WITH THE ADJACENT UPPER CABINET. BY DOING THIS, THE A2 REFRIGERATOR MAY PROTRUDE OUT OF THE UPPER CABINET. PLEASE CONFIRM. [appli"
+ ],
+ "rows": 63,
+ "tags": 12,
+ "severity": {
+  "HIGH": 3,
+  "MEDIUM": 1,
+  "LOW": 2
+ }
+}

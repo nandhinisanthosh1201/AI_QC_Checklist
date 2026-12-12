@@ -1,0 +1,1 @@
+V4.25: Require at least four pale diagonals spanning >2 inches in both axes before view-level reference filtering. Short pale equipment/drawing marks do not trigger filtering. Tests 77/78 restored; 91 bench checks preserved. Known unresolved: 79,84,85,90,91,92. Selected unit tests: 31 passed; 15 vector PDFs executed.

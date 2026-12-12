@@ -1,0 +1,29 @@
+{
+ "findings": [
+  "HIGH | Cut sheet: model option code mismatch | SK-2 | SINK: submittal \"LR3319\" vs cut sheet model \"LRQ3319\" (7d92ed83-elkay-lrq3319-installation-sheet.pdf) - option code difference +Q. The sheet is for a different mounting/option version; confirm which model is supplied.",
+  "HIGH | Open ARF question (architect response required) | SK-1, SK-2 | SECTION (S10),(S11),(S13): FAUCET IS OUT OF ADA REACH COMPLIANCE. PLEASE ADVISE. [applies to SK-1, SK-2: CHICAGO 895-317GN2FCXKABCP]",
+  "HIGH | Open ARF question (architect response required) | SK-1, SK-2 | SECTION (S10),(S11),(S13): THE PROPOSED SINK CONFLICTS WITH ADA CLEARANCE LINES. [applies to SK-1, SK-2: ELKAY LR3319; ELKAY LRAD-221955]",
+  "HIGH | Open ARF question (architect response required) | SK-2 | MOD 16 (16.6),(16.11): PLEASE CONFIRM THE MODEL NUMBER OF THE SINK. [applies to SK-2: ELKAY LR3319]",
+  "HIGH | Open ARF question (architect response required) | SK-2 | MOD 22 (22.4),(22.8): PLEASE CONFIRM THE MODEL NUMBER OF THE SINK. [applies to SK-2: ELKAY LR3319]",
+  "HIGH | TBD in submittal | 18A | SPECIMEN PASS-THROUGH (18A): finish, make, model = TBD. No design documents were provided for this project.",
+  "HIGH | TBD in submittal | 23B | SINGLE ROBE HOOK (23B): finish, make, model = TBD. No design documents were provided for this project.",
+  "HIGH | TBD in submittal | 51C | DESKTOP PRINTER (51C): finish, make, model = TBD. No design documents were provided for this project.",
+  "HIGH | TBD in submittal | 52A | MONITOR / DESKTOP (52A): finish, make, model = TBD. No design documents were provided for this project.",
+  "HIGH | TBD in submittal | 53B | WALL MOUNTED FLAT SCREEN TELEVISION (53B): finish, make, model = TBD. No design documents were provided for this project.",
+  "LOW | Cut sheet: model variant | SK-1 | SINK: submittal \"LRAD-221955\" = LRAD2219 on 49f64c7b-LRADQ1918.pdf plus suffix \"55\" (size/depth variant). Confirm the variant is the one intended.",
+  "MEDIUM | Cut sheet file names a different model | SK-1 | SINK: cut sheet file 49f64c7b-LRADQ1918.pdf is named for LRADQ1918, but the submittal model \"LRAD-221955\" matches the sheet's row \"LRAD2219\". Confirm which size/model is intended.",
+  "MEDIUM | Cut sheet product not in submittal | - | 24e61860-2.pdf (CHICAGO 116.211.AB.4T, E2805, spec) matches no plumbing/equipment schedule row in the submittal. Missing item, wrong tag, or sheet for another package?",
+  "MEDIUM | Cut sheet product not in submittal | - | 29a1b103-1199847-2.pdf (KOHLER no model on sheet, spec) matches no plumbing/equipment schedule row in the submittal. Missing item, wrong tag, or sheet for another package? Installation guide with no model number; probabl",
+  "MEDIUM | Cut sheet product not in submittal | - | f3fce67e-K-20000_spec_US-CA_Kohler_en.pdf (KOHLER K-20000, spec) matches no plumbing/equipment schedule row in the submittal. Missing item, wrong tag, or sheet for another package?",
+  "MEDIUM | Open ARF question (architect response required) | - | GLOBAL: OUTLINE OF SINK IS FOR GRAPHIC PURPOSES ONLY. ADA COMPLIANCE OF SINK TO BE CONFIRMED & COORDINATED BY OTHERS.",
+  "MEDIUM | Open ARF question (architect response required) | - | MOD 18 (18.5): WE HAVE PROVIDED THE EQUIPMENT BELOW THE COUNTERTOP BY MATCHINGTHE ARCH. PLAN & ELEVATION GRAPHICS. BUT THE NOTATION & DIMENSIONS CALLS FOR B05 CABINET. PLEASE CONFIRM. NO DRAWER BANK CABINET.",
+  "MEDIUM | Open ARF question (architect response required) | SK-2 | MOD 16 (16.6),(16.11): DUE TO THE PRESENCE OF SINK, WE HAVE LOCATED THE SUPPORT BRACKETS AT 39\" SPACING IN THIS LOCATION. PLEASE CONFIRM. [applies to SK-2: ELKAY LR3319]"
+ ],
+ "rows": 70,
+ "tags": 7,
+ "severity": {
+  "HIGH": 10,
+  "MEDIUM": 7,
+  "LOW": 1
+ }
+}

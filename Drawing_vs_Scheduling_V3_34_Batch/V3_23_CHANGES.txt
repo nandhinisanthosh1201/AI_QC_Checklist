@@ -1,0 +1,11 @@
+V3.23: configurable annotation placement, V3.22 validation unchanged.
+Single PDF: python main.py input.pdf --annotation-style minimal
+Batch: python batch_runner.py --input INPUT --output OUTPUT --annotation-style leader
+Styles: minimal (default), side, leader, numbered.
+Uses rendered RGB occupancy with clearance, including existing visible vectors,
+text, images and annotations. Original PDF is not rasterized; added marks are
+vector paths and text. No redaction or white overlays. If no safe outline is
+found, register only; if no safe label is found, outline only. JSON and batch
+schedule register include placement status and QC ID. Style changes invalidate
+batch resume signature. Finite resolution cannot guarantee detection of every
+subpixel or invisible vector. Full real-project regression is pending.

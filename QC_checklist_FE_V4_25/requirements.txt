@@ -1,0 +1,8 @@
+# All free / open-source. No paid APIs or models.
+numpy
+opencv-python
+rapidocr          # PaddleOCR models (Apache-2.0) via ONNX
+onnxruntime
+pymupdf           # optional: only needed for PDF input
+
+Pillow

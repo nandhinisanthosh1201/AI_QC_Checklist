@@ -1,0 +1,7 @@
+# FE V3.0 experimental full-page update
+
+Run `python run_qc.py drawing.pdf --out output` (same interface as V2.9).
+
+Changes: title-anchored view isolation with connected geometry and dimension-band recovery; local raster/vector/text coordinates and sheet-coordinate remapping; conservative aligned drawer recovery, including material-labelled drawers with actual geometric evidence; clear side-corridor checks for supported cabinet cells; continuation-side guard for inferred clearance; nominal title scale fallback (REVIEW retained). No project-specific coordinates or FE tag locations are used for classification.
+
+Limitations: corridor evidence is elevation-only; depth and side-wall verification need plan/section correlation, not yet implemented. Partial-end markup spans the whole side, rather than just the exposed interval. Cabinet grouping can still combine adjacent units (Tests 22, 24, 27). Test 9 internal joints unresolved; Test 25 nominal scale and wall conditions require confirmation. Test 8 retains six flags and excludes the user-identified unsupported leftmost panel. Native text and vectors tested, not OCR or Windows runtime. Original tagged-reference engine rerun did not complete within execution budget; coordinate comparison performed separately. Existing 32 synthetic tests pass; original full OCR fixture suite not executed. See separate results package. This is an experimental release, not a production approval.

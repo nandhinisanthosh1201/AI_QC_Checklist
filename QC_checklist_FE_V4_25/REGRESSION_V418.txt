@@ -1,0 +1,11 @@
+test_depth_conflict (test_v418.WallChainTests.test_depth_conflict) ... ok
+test_left (test_v418.WallChainTests.test_left) ... ok
+test_no_wall (test_v418.WallChainTests.test_no_wall) ... ok
+test_open_gap (test_v418.WallChainTests.test_open_gap) ... ok
+test_partial_wall (test_v418.WallChainTests.test_partial_wall) ... ok
+test_right (test_v418.WallChainTests.test_right) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
