@@ -3,7 +3,7 @@ openai
 python-dotenv
 pandas
 openpyxl
-opencv-python
+opencv-python-headless
 pillow
 numpy
 pymupdf
