@@ -1,0 +1,14 @@
+pydantic
+openai
+python-dotenv
+pandas
+openpyxl
+opencv-python
+pillow
+numpy
+pymupdf
+requests
+fastapi
+uvicorn
+python-multipart
+httpx

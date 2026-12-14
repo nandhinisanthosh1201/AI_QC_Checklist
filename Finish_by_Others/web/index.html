@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QUADE · Finish by Others</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f7fc;
+      color: #19334e;
+      font: 15px "Segoe UI", Arial, sans-serif;
+    }
+
+    aside {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 250px;
+      padding: 27px 14px;
+      background: #112c50;
+      color: white;
+      transition: transform .25s;
+    }
+
+    aside.closed {
+      transform: translateX(-100%);
+    }
+
+    .brand {
+      padding: 0 11px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+
+    .product {
+      padding: 8px 11px 27px;
+      color: #b9d9f4;
+      font-weight: 600;
+    }
+
+    nav {
+      display: grid;
+      gap: 7px;
+    }
+
+    nav button {
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #dceafb;
+      text-align: left;
+      padding: 13px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    nav button.active,
+    nav button:hover {
+      background: #2868ae;
+      color: white;
+    }
+
+    .topbar,
+    main {
+      margin-left: 250px;
+      transition: margin-left .25s;
+    }
+
+    .topbar.closed,
+    main.closed {
+      margin-left: 0;
+    }
+
+    .topbar {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: white;
+      border-bottom: 1px solid #d9e5ef;
+      padding: 0 22px;
+    }
+
+    .menu {
+      background: white;
+      border: 1px solid #c8dbea;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 32px 5% 65px;
+      max-width: 1200px;
+    }
+
+    h1 {
+      font: normal 34px Georgia, serif;
+      margin: 0 0 7px;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+
+    p,
+    .hint {
+      color: #60758a;
+      line-height: 1.5;
+    }
+
+    .hint {
+      font-size: 13px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+      margin-top: 23px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #d8e5ef;
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0;
+      font-weight: 650;
+    }
+
+    .required {
+      color: #c34242;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-top: 7px;
+      padding: 11px;
+      border: 1px solid #cbdbea;
+      border-radius: 8px;
+      background: white;
+      color: #19334e;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 95px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #a8d2fa;
+    }
+
+    .action {
+      background: #1769bd;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary {
+      background: #eaf4ff;
+      border-radius: 8px;
+      padding: 15px;
+      color: #245781;
+      line-height: 1.6;
+    }
+
+    .error {
+      color: #ae3535;
+      font-weight: 650;
+      min-height: 20px;
+    }
+
+    .empty {
+      border: 1px dashed #b9d1e8;
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+      color: #69849c;
+    }
+
+    .tab {
+      display: none;
+    }
+
+    .tab.active {
+      display: block;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 800px) {
+
+      .topbar,
+      main {
+        margin-left: 0;
+      }
+
+      main {
+        padding: 26px 18px;
+      }
+    }
+
+    .app {
+      display: block
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 250px;
+      height: 100vh;
+      padding: 27px 14px;
+      background: #112c50;
+      color: #fff;
+      z-index: 5;
+      transition: transform .25s
+    }
+
+    .sidebar.closed {
+      transform: translateX(-100%)
+    }
+
+    .brand {
+      padding: 0 11px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: .14em
+    }
+
+    .brand small {
+      display: block;
+      font-size: 14px;
+      letter-spacing: 0;
+      color: #b9d9f4;
+      font-weight: 600;
+      margin-top: 8px
+    }
+
+    .sidebar nav {
+      display: grid;
+      gap: 7px
+    }
+
+    .nav {
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #dceafb;
+      text-align: left;
+      padding: 13px;
+      font: inherit;
+      cursor: pointer;
+      width: 100%;
+      margin: 0
+    }
+
+    .nav.active,
+    .nav:hover {
+      background: #2868ae;
+      color: white
+    }
+
+    .content {
+      margin-left: 250px;
+      transition: margin-left .25s;
+      max-width: none;
+      width: auto;
+      padding: 30px max(24px, calc((100vw - 1350px)/2)) 70px
+    }
+
+    .content.closed {
+      margin-left: 0
+    }
+
+    .topbar {
+      margin-left: 250px;
+      transition: margin-left .25s;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: white;
+      border-bottom: 1px solid #d9e5ef;
+      padding: 0 22px
+    }
+
+    .topbar.closed {
+      margin-left: 0
+    }
+
+    .menu-toggle {
+      background: white;
+      border: 1px solid #c8dbea;
+      border-radius: 8px;
+      padding: 7px 12px;
+      color: #19334e;
+      font-size: 17px;
+      cursor: pointer;
+      margin: 0
+    }
+
+    .content>h1 {
+      font: normal 34px Georgia, serif;
+      margin: 0 0 7px
+    }
+
+    .content>.intro {
+      margin: 0 0 24px;
+      color: #60758a
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #d8e5ef;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 10px 25px #274c7208
+    }
+
+    .field {
+      display: block;
+      margin: 16px 0
+    }
+
+    .field span {
+      display: block;
+      font-weight: 650;
+      font-size: 14px;
+      margin-bottom: 7px
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      margin: 0;
+      padding: 11px;
+      border: 1px solid #cbdbea;
+      border-radius: 8px;
+      background: white;
+      color: #19334e;
+      font: inherit
+    }
+
+    .field textarea {
+      min-height: 95px
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid #a8d2fa
+    }
+
+    .btn {
+      display: inline-block;
+      background: #1769bd;
+      color: white;
+      border: 1px solid #1769bd;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    .btn.secondary {
+      background: white;
+      color: #1769bd
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: wait
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 18px
+    }
+
+    .hint {
+      color: #60758a;
+      font-size: 13px;
+      line-height: 1.5
+    }
+
+    .summary {
+      background: #eaf4ff;
+      border-radius: 8px;
+      padding: 15px;
+      color: #245781;
+      line-height: 1.6
+    }
+
+    .tab {
+      display: none
+    }
+
+    .tab.active {
+      display: block
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .pair {
+      height: 340px;
+      border: 1px dashed #b9d1e8;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #69849c;
+      overflow: hidden
+    }
+
+    .pair iframe {
+      width: 100%;
+      height: 100%;
+      border: 0
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #e5edf5;
+      padding: 12px 0
+    }
+
+    .row:last-child {
+      border: 0
+    }
+
+    .scroll {
+      overflow: auto
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px
+    }
+
+    td,
+    th {
+      text-align: left;
+      padding: 11px;
+      border-bottom: 1px solid #e5edf5;
+      font-size: 13px
+    }
+
+    th {
+      color: #57718c;
+      font-size: 11px;
+      text-transform: uppercase
+    }
+
+    .empty {
+      border: 1px dashed #b9d1e8;
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+      color: #69849c
+    }
+
+    pre {
+      background: #112c50;
+      color: white;
+      border-radius: 8px;
+      padding: 16px;
+      max-height: 340px;
+      white-space: pre-wrap;
+      overflow: auto
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: #eaf4ff;
+      color: #245781;
+      font-weight: 700
+    }
+
+    .pill.PASS {
+      background: #e4f4e9;
+      color: #246045
+    }
+
+    .pill.FAIL {
+      background: #fce8e6;
+      color: #a63431
+    }
+
+    .pill.REVIEW_REQUIRED {
+      background: #fff3da;
+      color: #895e16
+    }
+
+    .message {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #112c50;
+      color: white;
+      padding: 13px;
+      border-radius: 8px;
+      display: none;
+      z-index: 30
+    }
+
+    .link-button {
+      border: 0;
+      background: none;
+      color: #1769bd;
+      text-decoration: underline;
+      cursor: pointer
+    }
+
+    .required {
+      color: #c34242;
+      font-weight: 800
+    }
+
+    @media(max-width:800px) {
+      .sidebar {
+        transform: translateX(-100%)
+      }
+
+      .sidebar.closed {
+        transform: none
+      }
+
+      .topbar,
+      .content {
+        margin-left: 0
+      }
+
+      .content {
+        padding: 26px 18px
+      }
+
+      .topbar.closed,
+      .content.closed {
+        margin-left: 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">QUADE<small>Finish by Others</small></div>
+    <nav><button class="nav active" data-tab="project">Project setup</button><button class="nav" data-tab="check">Run
+        check</button><button class="nav" data-tab="result">Results &amp; report</button><button class="nav"
+        data-tab="review">Review queue</button></nav>
+  </aside>
+  <div id="topbar" class="topbar"><button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar"
+      aria-expanded="true">☰</button><strong>Finish by Others</strong></div>
+  <main class="content" id="main">
+    <h1 id="title">Project setup</h1>
+    <p class="intro" id="intro">Create or open a project. Its ARCH and schedule are reused across submittal mods.</p>
+    <section class="tab active" id="project">
+      <div class="grid">
+        <div class="panel">
+          <h2>Project details</h2><label class="field"><span>Project</span><select id="project-mode">
+              <option value="new">Create new project</option>
+              <option value="existing">Use existing project</option>
+            </select></label><label class="field hidden" id="existing-project-field"><span>Existing
+              project</span><select id="projects-select">
+              <option value="">Choose a project</option>
+            </select></label><label class="field new-project-field"><span>Project ID</span><input id="project-id"
+              placeholder="25092_Workday"></label><label class="field new-project-field"><span>Project name</span><input
+              id="project-name" placeholder="Workday West"></label><button class="btn secondary"
+            id="create-project">Create project</button>
+          <div id="project-status" class="hint" style="margin-top:15px"></div>
+        </div>
+        <div class="panel">
+          <h2>Project files</h2><label class="field"><span>ARCH PDF *</span><input type="file" id="arch-upload"
+              accept=".pdf,application/pdf"></label><button class="btn secondary" id="send-arch"
+            style="display:none">Import ARCH</button>
+          <div id="arch-status" class="hint" style="margin-top:15px">Select a project first.</div>
+          <div><label class="field"><span>Submittal revision * *</span><input id="mod-label"
+                placeholder="Rev-Axx · Mod 1" required></label><label class="field"><span>Submittal PDF * *</span><input
+                type="file" id="sub-upload" accept=".pdf,application/pdf" required></label></div><label
+            class="field"><span>Schedule Excel *</span><input type="file" id="schedule-upload"
+              accept=".xlsx"></label><button class="btn secondary" id="send-schedule" style="display:none">Save and
+            convert schedule</button>
+          <div id="schedule-status" class="hint" style="margin-top:15px">Select a project first.</div>
+          <div class="actions"><button class="btn" id="process-files">Process files and continue</button><span
+              class="hint" id="process-status">Upload the first ARCH and schedule once. Later revisions can reuse
+              them.</span></div>
+        </div>
+        <div class="panel wide">
+          <div class="summary" id="project-summary">Select or create a project to begin.</div>
+          <div class="actions"><button class="btn" data-next="check">Continue to run check →</button></div>
+        </div>
+      </div>
+      <div hidden><button id="send-mod"></button>
+        <div id="mod-status"></div>
+        <div id="mod-list"></div>
+        <table>
+          <tbody id="view-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tab" id="check">
+      <div class="grid">
+        <div class="panel">
+          <h2>Select submittal view</h2><label class="field"><span>Submittal revision</span><select
+              id="mod-select"></select></label><label class="field"><span>Sheet</span><select
+              id="sheet-select"></select></label><label class="field"><span>Submittal view</span><select
+              id="view-select"></select></label>
+          <div class="row"><span>View type</span><strong id="view-type">—</strong></div>
+          <p class="hint">The corresponding ARCH crop is selected automatically from this project.</p>
+        </div>
+        <div class="panel">
+          <h2>Select v1 rule and schedule row</h2><label class="field"><span>Rule</span><select
+              id="rule-select"></select></label><label class="field"><span>Tag / description</span><select
+              id="item-select"></select></label>
+          <div class="row"><span>Allowed views</span><strong id="allowed">—</strong></div>
+          <div class="row"><span>Expected notes are generated from the rule JSON</span></div>
+          <p class="hint">If a rule has no matching schedule rows, upload a schedule containing its group.</p>
+        </div>
+        <div class="panel wide">
+          <h2>Confirm check</h2>
+          <div class="summary" id="check-summary">Select a project, mod, view, rule and schedule row.</div>
+          <div class="actions"><button class="btn" id="run-check">Run one selected check</button><span class="hint"
+              id="run-status"></span></div>
+        </div>
+        <div class="panel">
+          <h3>Submittal PDF crop</h3>
+          <div class="pair" id="sub-preview">Select a view</div>
+        </div>
+      </div>
+    </section>
+    <section class="tab" id="result">
+      <div class="grid">
+        <div class="panel">
+          <h2>Selected result</h2>
+          <div id="selected-result" class="empty">Run a v1 check to see its result.</div>
+        </div>
+        <div class="panel">
+          <h2>Result JSON</h2>
+          <pre id="result-json">No run selected.</pre>
+        </div>
+        <div class="panel wide">
+          <div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap">
+            <div>
+              <h2>Project report</h2>
+              <p class="hint">Saved runs are listed below. Each row belongs to the selected project.</p>
+            </div><a class="btn secondary" id="download-report" href="#">Download CSV report</a>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mod</th>
+                  <th>Sheet / view</th>
+                  <th>Rule</th>
+                  <th>Tag</th>
+                  <th>Status</th>
+                  <th>Open</th>
+                </tr>
+              </thead>
+              <tbody id="results-table">
+                <tr>
+                  <td colspan="6">No runs yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tab" id="review">
+      <div class="grid">
+        <div class="panel">
+          <h2>Findings to review</h2>
+          <p class="hint">FAIL and REVIEW_REQUIRED checks appear here. Click a run to load its details.</p>
+          <div id="review-list" class="empty">No findings for this project.</div>
+        </div>
+        <div class="panel">
+          <h2>Review form</h2>
+          <div class="row"><span>Selected run</span><strong id="review-run">—</strong></div>
+          <div class="row"><span>System status</span><strong id="review-status">—</strong></div><label
+            class="field"><span>Reviewer</span><input id="reviewer" placeholder="Name"></label><label
+            class="field"><span>Correct result</span><select id="correct-status">
+              <option>REVIEW_REQUIRED</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+              <option>OMITTED</option>
+            </select></label><label class="field"><span>What failed / why review?</span><textarea id="reason"
+              placeholder="Describe the finding"></textarea></label><button class="btn" id="save-review">Save
+            review</button>
+          <div id="review-message" class="hint" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const $ = x => document.getElementById(x); let state = { project: '', projects: [], mods: [], mod: '', views: [], rules: [], last: null, selectedReview: null }; let titles = { project: ['Project setup', 'Create or open a project. Its ARCH and schedule are reused across submittal mods.'], check: ['Run check', 'Confirm an exact submittal crop, rule and schedule item.'], result: ['Results and report', 'Inspect real backend results and download the project report.'], review: ['Review findings', 'Record corrections for FAIL and REVIEW_REQUIRED runs.'] }; function page(n) { document.querySelectorAll('.tab').forEach(e => e.classList.toggle('active', e.id === n)); document.querySelectorAll('.nav').forEach(e => e.classList.toggle('active', e.dataset.tab === n)); $('title').textContent = titles[n][0]; $('intro').textContent = titles[n][1]; window.scrollTo({ top: 0, behavior: 'smooth' }) } document.querySelectorAll('.nav').forEach(n => n.onclick = () => page(n.dataset.tab)); document.querySelectorAll('[data-next]').forEach(n => n.onclick = () => page(n.dataset.next)); function toast(s) { $('message').textContent = s; $('message').style.display = 'block'; setTimeout(() => $('message').style.display = 'none', 4500) } function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) } async function api(path, opts = {}) { const response = await fetch(path, opts); const data = await response.json().catch(() => ({ detail: response.statusText })); if (!response.ok) throw Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail)); return data } async function act(button, callback) { button.disabled = true; try { await callback() } catch (e) { toast(e.message) } finally { button.disabled = false } } function form(fields) { let body = new FormData(); Object.entries(fields).forEach(([k, v]) => body.append(k, v)); return { method: 'POST', body } } function json(body) { return { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } } function needProject() { if (!state.project) throw Error('Select a project first.'); return state.project } function selectedMod() { return state.mods.find(m => m.mod_id === state.mod) } function selectedView() { return state.views.find(v => v.view_id === $('view-select').value) } function selectedRule() { return state.rules.find(r => r.rule_file === $('rule-select').value) } function selectedItem() { return selectedRule()?.items.find(r => String(r.row_index) === $('item-select').value) } function preview(id, url) { const el = $(id); el.replaceChildren(); if (url) { let frame = document.createElement('iframe'); frame.src = url; frame.title = 'Submittal view PDF'; el.appendChild(frame) } else el.textContent = 'Select a crop to preview' }
+    async function loadProjects() { state.projects = await api('/api/projects'); $('projects-select').innerHTML = '<option value="">Choose a project</option>' + state.projects.map(p => `<option value="${esc(p.project_id)}">${esc(p.project_id)} · ${esc(p.name)}</option>`).join(''); if (state.project) $('projects-select').value = state.project } async function chooseProject(id) { state.project = id; let p = state.projects.find(x => x.project_id === id); state.mods = p?.mods || []; state.mod = state.mods[0]?.mod_id || ''; $('project-summary').textContent = p ? `${p.project_id} · ${p.name} · ARCH: ${p.arch?.source || 'not imported'} · Schedule: ${p.schedule?.excel || 'not uploaded'}` : 'Select or create a project to begin.'; $('project-status').textContent = p ? `${p.project_id} · ${p.name}` : 'No project selected'; $('arch-status').textContent = p?.arch?.source ? 'Imported ARCH: ' + p.arch.source : 'ARCH not imported'; $('schedule-status').textContent = p?.schedule?.excel ? 'Schedule ready: ' + p.schedule.excel : 'Schedule not uploaded'; $('download-report').href = id ? `/api/projects/${encodeURIComponent(id)}/report.csv` : '#'; renderMods(); await Promise.all([loadRules(), loadViews(), loadRuns()]) } $('projects-select').onchange = () => chooseProject($('projects-select').value).catch(e => toast(e.message)); $('create-project').onclick = () => act($('create-project'), async () => { let id = $('project-id').value.trim(), name = $('project-name').value.trim(); if (!id || !name) throw Error('Enter project ID and name.'); await api('/api/projects', form({ project_id: id, name })); await loadProjects(); await chooseProject(id); toast('Project created.') }); $('send-arch').onclick = () => act($('send-arch'), async () => { let id = needProject(), file = $('arch-upload').files[0]; if (!file) throw Error('Choose an ARCH PDF.'); $('arch-status').textContent = 'Importing ARCH…'; let r = await api(`/api/projects/${encodeURIComponent(id)}/arch`, form({ file })); await loadProjects(); await chooseProject(id); toast(r.reused ? 'Existing ARCH crops reused.' : `ARCH imported: ${r.import?.views || 0} views.`) }); $('send-schedule').onclick = () => act($('send-schedule'), async () => { let id = needProject(), file = $('schedule-upload').files[0]; if (!file) throw Error('Choose a schedule Excel file.'); $('schedule-status').textContent = 'Converting schedule…'; await api(`/api/projects/${encodeURIComponent(id)}/schedule`, form({ file })); await loadProjects(); await chooseProject(id); toast('Project schedule saved and converted.') }); $('send-mod').onclick = () => act($('send-mod'), async () => { let id = needProject(), file = $('sub-upload').files[0], label = $('mod-label').value.trim(); if (!file || !label) throw Error('Enter a mod label and choose its PDF.'); $('mod-status').textContent = 'Importing submittal views…'; let r = await api(`/api/projects/${encodeURIComponent(id)}/mods`, form({ file, label })); await loadProjects(); state.mod = r.mod.mod_id; await chooseProject(id); state.mod = r.mod.mod_id; renderMods(); await loadViews(); $('mod-status').textContent = `${r.reused ? 'Reused' : 'Imported'} ${r.mod.label}: ${r.views.length} views`; toast('Submittal mod ready.') });
+    function renderMods() { $('mod-list').innerHTML = state.mods.length ? state.mods.map(m => `<div class="row"><span>${esc(m.label)}</span><button class="link-button" data-mod="${esc(m.mod_id)}">Browse views</button></div>`).join('') : '<div class="empty">No submittal mods imported.</div>'; $('mod-select').innerHTML = state.mods.map(m => `<option value="${esc(m.mod_id)}">${esc(m.label)}</option>`).join(''); $('mod-select').value = state.mod; document.querySelectorAll('[data-mod]').forEach(b => b.onclick = () => { state.mod = b.dataset.mod; $('mod-select').value = state.mod; loadViews().catch(e => toast(e.message)) }) } $('mod-select').onchange = () => { state.mod = $('mod-select').value; loadViews().catch(e => toast(e.message)) }; async function loadViews() { state.views = state.project && state.mod ? await api(`/api/projects/${encodeURIComponent(state.project)}/mods/${encodeURIComponent(state.mod)}/views`) : []; $('view-table').innerHTML = state.views.length ? state.views.map(v => `<tr><td>${esc(v.sheet)}</td><td>${esc(v.view_name)}</td><td>${esc(v.view_type)}</td><td><a href="${v.crop_url}" target="_blank" rel="noopener">Open crop</a></td></tr>`).join('') : '<tr><td colspan="4">No views for this mod.</td></tr>'; let sheets = [...new Set(state.views.map(v => v.sheet))]; $('sheet-select').innerHTML = sheets.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join(''); populateViews() } function populateViews() { let views = state.views.filter(v => v.sheet === $('sheet-select').value); $('view-select').innerHTML = views.map(v => `<option value="${esc(v.view_id)}">${esc(v.source_file.split('/').pop())} · ${esc(v.view_name)}</option>`).join(''); updateView() } $('sheet-select').onchange = populateViews; $('view-select').onchange = updateView; function updateView() { let v = selectedView(); $('view-type').textContent = v?.view_type || '—'; preview('sub-preview', v?.crop_url); summary() } async function loadRules() { state.rules = state.project ? await api(`/api/projects/${encodeURIComponent(state.project)}/rules`) : []; $('rule-select').innerHTML = state.rules.map(r => `<option value="${esc(r.rule_file)}">${esc(r.rule_name)} (${r.items.length})</option>`).join(''); populateItems() } $('rule-select').onchange = populateItems; function populateItems() { let items = selectedRule()?.items || []; $('item-select').innerHTML = items.length ? items.map(r => `<option value="${r.row_index}">${esc(r.tag)} · ${esc(r.description)}</option>`).join('') : '<option value="">No matching schedule items</option>'; updateItem() } $('item-select').onchange = updateItem; function updateItem() { $('allowed').textContent = selectedItem()?.views_to_check || '—'; summary() } function summary() { let v = selectedView(), r = selectedRule(), i = selectedItem(); $('check-summary').textContent = `Project: ${state.project || '—'} · Mod: ${selectedMod()?.label || '—'} · Submittal: ${v?.sheet || '—'} / ${v?.source_file.split('/').pop() || '—'} · Rule: ${r?.rule_name || '—'} · Item: ${i ? `${i.tag} / ${i.description}` : '—'}` } $('run-check').onclick = () => act($('run-check'), async () => { let id = needProject(), v = selectedView(), r = selectedRule(), i = selectedItem(); if (!v || !r || !i) throw Error('Select the view, rule and schedule item.'); $('run-status').textContent = 'Running v1 check…'; let run = await api(`/api/projects/${encodeURIComponent(id)}/checks`, json({ mod_id: state.mod, view_id: v.view_id, rule_file: r.rule_file, row_index: i.row_index })); $('run-status').textContent = `${run.status} · ${run.run_id}`; state.last = run; displayRun(run); await loadRuns(); page('result') }); function displayRun(run) { state.last = run; let status = run.status, root = $('selected-result'); root.className = ''; root.innerHTML = `<div class="row"><strong>Result</strong><span class="pill ${esc(status)}">${esc(status)}</span></div><div class="row"><span>View</span><strong>${esc(run.sheet)} · ${esc(run.view_name)}</strong></div><div class="row"><span>Rule / item</span><strong>${esc(run.rule_id)} · ${esc(run.tag)}</strong></div><p>${esc(run.reasoning || 'No reasoning recorded')}</p><div class="actions"><a href="${run.submittal_url || fileURL(run.submittal_crop)}" target="_blank">Submittal PDF</a><a href="${fileURL(run.result_file)}" target="_blank">Result JSON</a>${run.markup_file ? `<a href="${run.markup_url || fileURL(run.markup_file)}" target="_blank">Markup</a>` : ''}</div>`; $('result-json').textContent = run.result ? JSON.stringify(run.result, null, 2) : 'Open result JSON from the link above.' } function fileURL(path) { return `/api/projects/${encodeURIComponent(state.project)}/files/${path.split('/').map(encodeURIComponent).join('/')}` } async function loadRuns() { let runs = state.project ? await api(`/api/projects/${encodeURIComponent(state.project)}/runs`) : []; $('results-table').innerHTML = runs.length ? [...runs].reverse().map(r => `<tr><td>${esc(r.mod_label)}</td><td>${esc(r.sheet)} · ${esc(r.view_name)}</td><td>${esc(r.rule_file)}</td><td>${esc(r.tag)}</td><td><span class="pill ${esc(r.status)}">${esc(r.status)}</span></td><td><button class="link-button" data-result="${esc(r.run_id)}">Open</button></td></tr>`).join('') : '<tr><td colspan="6">No runs yet.</td></tr>'; document.querySelectorAll('[data-result]').forEach(b => b.onclick = () => { let r = runs.find(x => x.run_id === b.dataset.result); if (r) { displayRun(r); page('result') } }); let findings = runs.filter(r => ['FAIL', 'REVIEW_REQUIRED'].includes(r.status)); $('review-list').className = findings.length ? '' : 'empty'; $('review-list').innerHTML = findings.length ? [...findings].reverse().map(r => `<div class="row"><span>${esc(r.mod_label)} · ${esc(r.sheet)} · ${esc(r.tag)} <span class="pill ${esc(r.status)}">${esc(r.status)}</span></span><button class="link-button" data-review="${esc(r.run_id)}">Review</button></div>`).join('') : 'No findings for this project.'; document.querySelectorAll('[data-review]').forEach(b => b.onclick = () => { let r = runs.find(x => x.run_id === b.dataset.review); state.selectedReview = r; $('review-run').textContent = `${r.run_id} · ${r.sheet} · ${r.tag}`; $('review-status').textContent = r.status; $('correct-status').value = r.status; page('review') }) } $('save-review').onclick = () => act($('save-review'), async () => { if (!state.selectedReview) throw Error('Choose a finding from the review queue.'); let reviewer = $('reviewer').value.trim(), reason = $('reason').value.trim(); if (!reviewer || !reason) throw Error('Enter reviewer and reason.'); let r = await api(`/api/projects/${encodeURIComponent(needProject())}/runs/${encodeURIComponent(state.selectedReview.run_id)}/reviews`, json({ reviewer, reason, corrected_status: $('correct-status').value })); $('review-message').textContent = `Saved review ${r.review_id}. Original result remains available.`; $('reason').value = ''; toast('Review saved.') }); $('menu-toggle').onclick = () => { const closed = document.querySelector('.app').classList.toggle('menu-closed'); $('menu-toggle').setAttribute('aria-expanded', String(!closed)) }; loadProjects().catch(e => toast(e.message));
+
+    $('process-files').onclick = () => act($('process-files'), async () => { let id = state.project; if (!id) { let pid = $('project-id').value.trim(), name = $('project-name').value.trim(); if (!pid || !name) throw Error('Select an existing project or enter a project ID and name.'); $('process-status').textContent = 'Creating project…'; await api('/api/projects', form({ project_id: pid, name })); await loadProjects(); await chooseProject(pid); id = pid } let p = state.projects.find(x => x.project_id === id), arch = $('arch-upload').files[0], schedule = $('schedule-upload').files[0], sub = $('sub-upload').files[0], label = $('mod-label').value.trim(); if (!p.arch && !arch) throw Error('Select an ARCH PDF for this project.'); if (!p.schedule && !schedule) throw Error('Select a schedule Excel file for this project.'); if (!sub || !label) throw Error('Enter a submittal revision and upload its PDF.'); if (arch) { $('process-status').textContent = 'Importing ARCH PDF…'; await api(`/api/projects/${encodeURIComponent(id)}/arch`, form({ file: arch })) } if (schedule) { $('process-status').textContent = 'Converting project schedule…'; await api(`/api/projects/${encodeURIComponent(id)}/schedule`, form({ file: schedule })) } $('process-status').textContent = 'Cropping submittal PDF…'; let r = await api(`/api/projects/${encodeURIComponent(id)}/mods`, form({ file: sub, label })); await loadProjects(); await chooseProject(id); state.mod = r.mod.mod_id; renderMods(); await loadViews(); $('process-status').textContent = `Ready: ${r.views.length} submittal views in ${r.mod.label}.`; page('check') });
+
+    function updateProjectMode() { const existing = $('project-mode').value === 'existing'; $('existing-project-field').classList.toggle('hidden', !existing); document.querySelectorAll('.new-project-field').forEach(el => el.classList.toggle('hidden', existing)); $('create-project').classList.toggle('hidden', existing); const p = state.projects.find(x => x.project_id === state.project); $('arch-upload').parentElement.querySelector('span').textContent = 'ARCH PDF' + (!existing || !p?.arch ? ' *' : ' (reuse saved ARCH or replace)'); $('schedule-upload').parentElement.querySelector('span').textContent = 'Schedule Excel' + (!existing || !p?.schedule ? ' *' : ' (reuse saved schedule or replace)') }
+    $('project-mode').onchange = () => { if ($('project-mode').value === 'new') { state.project = ''; $('projects-select').value = ''; chooseProject('').catch(e => toast(e.message)) } updateProjectMode() }; $('projects-select').addEventListener('change', () => setTimeout(updateProjectMode, 0)); $('menu-toggle').onclick = () => { const closed = $('sidebar').classList.toggle('closed'); $('topbar').classList.toggle('closed'); $('main').classList.toggle('closed'); $('menu-toggle').setAttribute('aria-expanded', String(!closed)) }; updateProjectMode();
+  </script>
+</body>
+
+</html>
